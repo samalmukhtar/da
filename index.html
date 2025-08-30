@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>علم الرمل الشامل - موسوعة متكاملة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* أنماط عامة */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Arial', 'Segoe UI', Tahoma, sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #f9f5e9, #e6dfd1);
+            color: #333;
+            padding-top: 50px;
+        }
+        
+        .ilm-al-raml-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            position: relative;
+            margin-bottom: 40px;
+        }
+        
+        h1, h2, h3 {
+            color: #5d4037;
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+        
+        h1 {
+            font-size: 2.8em;
+            border-bottom: 3px solid #8d6e63;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            background: linear-gradient(to right, #5d4037, #8d6e63);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        h2 {
+            font-size: 2.2em;
+            margin-top: 50px;
+            color: #6d4c41;
+            border-right: 5px solid #8d6e63;
+            padding-right: 15px;
+            background-color: #f5f0e6;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        h3 {
+            font-size: 1.7em;
+            color: #795548;
+            text-align: right;
+            margin-top: 35px;
+            padding-right: 15px;
+            border-right: 3px solid #a1887f;
+        }
+        
+        p {
+            margin-bottom: 25px;
+            text-align: justify;
+            font-size: 1.15em;
+            line-height: 1.9;
+        }
+        
+        /* زر العودة للأعلى */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #8d6e63;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            transform: scale(1);
+        }
+        
+        .back-to-top:hover {
+            background: #5d4037;
+            transform: scale(1.1);
+        }
+        
+        /* أنماط البلاطات */
+        .tiles-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin: 35px 0;
+        }
+        
+        .tile {
+            background: linear-gradient(145deg, #f5f0e6, #ffffff);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border: 1px solid #d7ccc8;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tile:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #8d6e63, #5d4037);
+        }
+        
+        .tile:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tile h3 {
+            margin-top: 0;
+            color: #5d4037;
+            border-bottom: 2px solid #8d6e63;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        
+        /* أنماط الكلمات القابلة للنقر */
+        .keyword {
+            display: inline-block;
+            color: #3f51b5;
+            cursor: pointer;
+            position: relative;
+            padding: 0 3px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            border-bottom: 2px dotted #3f51b5;
+            margin: 0 2px;
+        }
+        
+        .keyword:hover {
+            color: #303f9f;
+            background-color: #e8eaf6;
+            border-radius: 4px;
+            border-bottom: 2px solid #303f9f;
+        }
+        
+        .keyword.active {
+            color: #f44336;
+            background-color: #ffebee;
+            border-bottom: 2px dashed #f44336;
+        }
+        
+        /* أنماط المعلومات المنبثقة */
+        .info-box {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 350px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            z-index: 1000;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .info-box h4 {
+            margin-top: 0;
+            color: #5d4037;
+            border-bottom: 2px solid #d7ccc8;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .info-box .close-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            cursor: pointer;
+            background: #f5f5f5;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            color: #5d4037;
+            border: 1px solid #d7ccc8;
+        }
+        
+        .info-content {
+            line-height: 1.7;
+        }
+        
+        .external-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 15px;
+            background: #5d4037;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9em;
+            transition: background 0.3s;
+        }
+        
+        .external-link:hover {
+            background: #8d6e63;
+        }
+        
+        /* أنماط الجداول */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            border: 1px solid #d7ccc8;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        th {
+            background: linear-gradient(to bottom, #8d6e63, #6d4c41);
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f5e9;
+        }
+        
+        tr:hover {
+            background-color: #f5f0e6;
+        }
+        
+        /* أنماط الأشكال والرموز */
+        .symbols-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .symbol {
+            width: 120px;
+            height: 120px;
+            background: #f5f0e6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            font-size: 1.8em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid #d7ccc8;
+            color: #5d4037;
+        }
+        
+        .symbol:hover {
+            transform: rotate(5deg) scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            background: #e6dfd1;
+        }
+        
+        /* أنماط الاستجابة للشاشات المختلفة */
+        @media (max-width: 768px) {
+            .tiles-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-box {
+                width: 85%;
+                right: 7.5%;
+                left: 7.5%;
+            }
+            
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            h2 {
+                font-size: 1.8em;
+            }
+            
+            h3 {
+                font-size: 1.5em;
+            }
+            
+            .symbol {
+                width: 100px;
+                height: 100px;
+                font-size: 1.5em;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .ilm-al-raml-container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            h2 {
+                font-size: 1.5em;
+            }
+            
+            h3 {
+                font-size: 1.3em;
+            }
+            
+            .symbol {
+                width: 80px;
+                height: 80px;
+                font-size: 1.2em;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+        }
+        
+        /* أنماط التذييل */
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            background: #5d4037;
+            color: white;
+            border-top: 5px solid #8d6e63;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* أنماط الاقتباسات */
+        .quote {
+            background: #f5f0e6;
+            border-right: 5px solid #8d6e63;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+            font-style: italic;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .quote-author {
+            text-align: left;
+            font-weight: bold;
+            color: #5d4037;
+            margin-top: 10px;
+        }
+        
+        /* أنماط القوائم */
+        ul, ol {
+            margin: 20px 0;
+            padding-right: 30px;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+        
+        /* تأثيرات للتركيز */
+        .highlight {
+            background: linear-gradient(120deg, #ffeb3b40, #ff980030);
+            padding: 0 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        /* إشعار حقوق النشر */
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 1px solid #d7ccc8;
+            color: #795548;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <a href="#" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+    
+    <div class="ilm-al-raml-container">
+        <h1>علم الرمل الشامل - موسوعة متكاملة</h1>
+        
+        <div class="info-box" id="infoBox">
+            <span class="close-btn" onclick="closeInfoBox()">×</span>
+            <h4 id="infoTitle"></h4>
+            <div id="infoContent" class="info-content"></div>
+            <a id="externalLink" href="#" target="_blank" class="external-link">المزيد من المعلومات</a>
+        </div>
+        
+        <p>علم الرمل هو أحد العلوم الروحانية القديمة التي تعتمد على <span class="keyword" data-title="الرمال" data-content="الرمال هي الأساس في هذا العلم، حيث كانت تستخدم قديماً للرسم عليها واستخلاص النتائج من الأشكال المتكونة." data-link="https://ar.wikipedia.org/wiki/%D8%B1%D9%85%D9%84">الرمال</span> و<span class="keyword" data-title="النقاط" data-content="النقاط تمثل الأساس في علم الرمل، حيث يتم رسمها بشكل عشوائي ثم تنظيمها لاستخراج الأشكال المختلفة." data-link="https://ar.wikipedia.org/wiki/%D8%B9%D9%84%D9%85_%D8%A7%D9%84%D8%B1%D9%85%D9%84">النقاط</span> لاستشراف المستقبل ومعرفة <span class="keyword" data-title="الغيب" data-content="يعتقد الممارسون أن علم الرمل يمكن من خلاله الكشف عن بعض أمور الغيب والمستقبل." data-link="https://ar.wikipedia.org/wiki/%D8%BA%D9%8A%D8%A8">الغيب</span>. يعود تاريخ هذا العلم إلى <span class="keyword" data-title="العصور القديمة" data-content="يعتقد أن علم الرمل يعود إلى آلاف السنين، وقد مارسه العديد من الحضارات القديمة." data-link="https://ar.wikipedia.org/wiki/%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE_%D9%82%D8%AF%D9%8A%D9%85">العصور القديمة</span>، وقد اشتهر بين <span class="keyword" data-title="العرب" data-content="برع العرب في تطوير علم الرمل ووضع قواعده وأسسه بشكل منهجي." data-link="https://ar.wikipedia.org/wiki/%D8%B9%D8%B1%D8%A8">العرب</span> و<span class="keyword" data-title="الفرس" data-content="كان للفرس أيضاً إسهامات كبيرة في تطوير علم الرمل وانتشاره." data-link="https://ar.wikipedia.org/wiki/%D9%81%D8%B1%D8%B3">الفرس</span>.</p>
+        
+        <div class="quote">
+            "علم الرمل بحر لا ساحل له، ومن ادعى إحاطته فقد جهل"
+            <div class="quote-author">- من حكماء العرب القدامى</div>
+        </div>
+        
+        <h2>أصول علم الرمل</h2>
+        <p>ينقسم علم الرمل إلى عدة أقسام رئيسية، كل قسم له <span class="keyword" data-title="الأمهات" data-content="الأمهات هي الأساسيات الأربعة التي يبنى عليها علم الرمل، وتعتبر المصدر الرئيسي للأشكال." data-link="https://ar.wikipedia.org/wiki/%D8%B9%D9%84%D9%85_%D8%A7%D9%84%D8%B1%D9%85%D9%84">أمهات</span> و<span class="keyword" data-title="الحفيدات" data-content="الحفيدات هي الأشكال المستخرجة من البنات، والتي تعطي تفاصيل أكثر دقة في التفسير." data-link="https://ar.wikipedia.org/wiki/%D8%B9%D9%84%D9%85_%D8%A7%D9%84%D8%B1%D9%85%D9%84">حفيدات</span> و<span class="keyword" data-title="البنات" data-content="البنات هي الأشكال المستخرجة من الأمهات، وتكون أكثر تفصيلاً من الأمهات." data-link="https://ar.wikipedia.org/wiki/%D8%B9%D9%84%D9%85_%D8%A7%D9%84%D8%B1%D9%85%D9%84">بنات</span>، بالإضافة إلى <span class="keyword" data-title="التوابع" data-content="التوابع هي أشكال فرعية تساعد في إعطاء تفاصيل إضافية وتوضيحية للقراءة." data-link="https://ar.wikipedia.org/wiki/%D8%B9%D9%84%D9%85_%D8%A7%D9%84%D8%B1%D9%85%D9%84">توابع</span> و<span class="keyword" data-title="الوجوه" data-content="الوجوه تمثل الجوانب المختلفة للتفسير، حيث ينظر إلى الشكل من زوايا متعددة." data-link="https://ar.wikipedia.org/wiki/%D8%B9%D9%84%D9%85_%D8%A7%D9%84%D8%B1%D9%85%D9%84">وجوه</span> متعددة للتفسير.</p>
+        
+        <h2>البيوت في علم الرمل</h2>
+        <p>يقسم علم الرمل إلى <span class="keyword" data-title="اثنا عشر بيتاً" data-content="البيوت الاثنا عشر تمثل مجالات الحياة المختلفة مثل المال، الصحة، السفر، الزواج، وغيرها." data-link="https://ar.wikipedia.org/wiki/%D8%A8%D9%8A%D9%88%D8%AA_%D8%A7%D9%84%D8%B7%D8%A7%D9%84%D8%B9">اثنا عشر بيتاً</span>، كل بيت يمثل جانباً من جوانب الحياة، وهذه البيوت هي:</p>
+        
+        <div class="tiles-container">
+            <div class="tile">
+                <h3>البيت الأول: بيت الحياة</h3>
+                <p>يدل على <span class="keyword" data-title="الحياة والصحة" data-content="يمثل البيت الأول حالة الشخص الصحية وعمره وحياته بشكل عام." data-link="https://ar.wikipedia.org/wiki/%D8%B5%D8%AD%D8%A9">الحياة والصحة</span> والعمر والذات.</p>
+            </div>
+            <div class="tile">
+                <h3>البيت الثاني: بيت المال</h3>
+                <p>يدل على <span class="keyword" data-title="الأموال والمكاسب" data-content="يمثل البيت الثاني الأمور المالية والثروة والمدخرات والمكاسب المادية." data-link="https://ar.wikipedia.org/wiki/%D9%85%D8%A7%D9%84">الأموال والمكاسب</span> والثروة والرزق.</p>
+            </div>
+            <div class="tile">
+                <h3>البيت الثالث: بيت الإخوة</h3>
+                <p>يدل على <span class="keyword" data-title="الإخوة والأقارب" data-content="يمثل البيت الثالث العلاقات مع الإخوة والأخوات والأقارب والجيران." data-link="https://ar.wikipedia.org/wiki/%D8%A3%D9%82%D8%A7%D8%B1%D8%A8">الإخوة والأقارب</span> والجيران والرحلات القصيرة.</p>
+            </div>
+            <div class="tile">
+                <h3>البيت الرابع: بيت الآباء</h3>
+                <p>يدل على <span class="keyword" data-title="الآباء والأجداد" data-content="يمثل البيت الرابع العلاقة مع الوالدين والأجداد والأسرة والأرض والمنزل." data-link="https://ar.wikipedia.org/wiki/%D8%A3%D8%B3%D8%B1%D8%A9">الآباء والأجداد</span> والأسرة والأرض والمنزل.</p>
+            </div>
+            <div class="tile">
+                <h3>البيت الخامس: بيت الأولاد</h3>
+                <p>يدل على <span class="keyword" data-title="الأولاد والمرح" data-content="يمثل البيت الخامس العلاقة مع الأطفال والمرح والفرح والإبداع والمخاطرات." data-link="https://ar.wikipedia.org/wiki/%D8%B7%D9%81%D9%84">الأولاد والمرح</span> والفرح والإبداع.</p>
+            </div>
+            <div class="tile">
+                <h3>البيت السادس: بيت الأمراض</h3>
+                <p>يدل على <span class="keyword" data-title="الأمراض والهموم" data-content="يمثل البيت السادس المشاكل الصحية والهموم والأعداء والخدم والحيوانات." data-link="https://ar.wikipedia.org/wiki/%D9%85%D8%B1%D8%B6">الأمراض والهموم</span> والأعداء والخدم.</p>
+            </div>
+            <div class="tile">
+                <h3>البيت السابع: بيت الزواج</h3>
+                <p>يدل على <span class="keyword" data-title="الزواج والشركاء" data-content="يمثل البيت السابع العلاقات الزوجية والشركاء في العمل والأعمال والعلاقات العامة." data-link="https://ar.wikipedia.org/wiki/%D8%B2%D9%88%D8%A7%D8%AC">الزواج والشركاء</span> والأعمال والعلاقات.</p>
+            </div>
+            <div class="tile">
+                <h3>البيت الثامن: بيت الموت</h3>
+                <p>يدل على <span class="keyword" data-title="الموت والميراث" data-content="يمثل البيت الثامن الأمور المتعلقة بالموت والميراث والدين والديون والخسائر." data-link="https://ar.wikipedia.org/wiki/%D9%85%D9%88%D8%AA">الموت والميراث</span> والديون والخسائر.</p>
+            </div>
+            <div class="tile">
+                <h3>البيت التاسع: بيت السفر</h3>
+                <p>يدل على <span class="keyword" data-title="السفر والعلوم" data-content="يمثل البيت التاسع الأمور المتعلقة بالسفر والعلوم والدين والفلسفة والأحلام." data-link="https://ar.wikipedia.org/wiki/%D8%B3%D9%81%D8%B1">السفر والعلوم</span> والدين والفلسفة.</p>
+            </div>
+            <div class="tile">
+                <h3>البيت العاشر: بيت الملك</h3>
+                <p>يدل على <span class="keyword" data-title="الملك والمنصب" data-content="يمثل البيت العاشر المكانة الاجتماعية والمناصب والسلطة والشهرة والنجاح." data-link="https://ar.wikipedia.org/wiki/%D9%85%D9%84%D9%83">الملك والمنصب</span> والسلطة والشهرة.</p>
+            </div>
+            <div class="tile">
+                <h3>البيت الحادي عشر: بيت الأمل</h3>
+                <p>يدل على <span class="keyword" data-title="الأمل والأمنيات" data-content="يمثل البيت الحادي عشر الأمنيات والآمال والأصدقاء والحظ والفرص." data-link="https://ar.wikipedia.org/wiki/%D8%A3%D9%85%D9%84">الأمل والأمنيات</span> والأصدقاء والحظ.</p>
+            </div>
+            <div class="tile">
+                <h3>البيت الثاني عشر: بيت الأعداء</h3>
+                <p>يدل على <span class="keyword" data-title="الأعداء والمحن" data-content="يمثل البيت الثاني عشر الأعداء والمشاكل الكبيرة والمحن والسجن والسرية." data-link="https://ar.wikipedia.org/wiki/%D8%B9%D8%AF%D9%88">الأعداء والمحن</span> والمشاكل والسجن.</p>
+            </div>
+        </div>
+        
+        <h2>الأشكال الأساسية في علم الرمل</h2>
+        <p>يتكون علم الرمل من <span class="keyword" data-title="ستة عشر شكلاً" data-content="الأشكال الستة عشر هي الأساس في علم الرمل، ويتم استخراجها من النقاط المرسومة على الرمال." data-link="https://ar.wikipedia.org/wiki/%D8%B9%D9%84%D9%85_%D8%A7%D9%84%D8%B1%D9%85%D9%84">ستة عشر شكلاً</span> أساسياً، كل شكل له دلالاته وتفسيراته الخاصة. وهذه الأشكال هي:</p>
+        
+        <div class="symbols-container">
+            <div class="symbol">الطريق</div>
+            <div class="symbol">الرمل</div>
+            <div class="symbol">الجبل</div>
+            <div class="symbol">الماء</div>
+            <div class="symbol">الهواء</div>
+            <div class="symbol">النار</div>
+            <div class="symbol">القمر</div>
+            <div class="symbol">الشمس</div>
+            <div class="symbol">النجم</div>
+            <div class="symbol">السراج</div>
+            <div class="symbol">الضباب</div>
+            <div class="symbol">السحاب</div>
+            <div class="symbol">الغيم</div>
+            <div class="symbol">الضيف</div>
+            <div class="symbol">الأسد</div>
+            <div class="symbol">الحية</div>
+        </div>
+        
+        <h2>الأمهات والبنات والحفيدات</h2>
+        
+        <h3>الأمهات الأربعة</h3>
+        <p>الأمهات هي الأساس الذي يبنى عليه علم الرمل، وتتكون من أربعة أشكال أساسية:</p>
+        <div class="tiles-container">
+            <div class="tile">
+                <h3>الأم الأولى: الطريق</h3>
+                <p>تمثل <span class="keyword" data-title="بداية الرحلة" data-content="الأم الأولى تمثل البدايات والطريق الذي يسلكه الإنسان في حياته." data-link="https://ar.wikipedia.org/wiki/%D8%B7%D8%B1%D9%8A%D9%82">بداية الرحلة</span> والحياة والمسيرة.</p>
+            </div>
+            <div class="tile">
+                <h3>الأم الثانية: الجبل</h3>
+                <p>تمثل <span class="keyword" data-title="الصعوبات والعقبات" data-content="الأم الثانية تمثل التحديات والعقبات التي تواجه الإنسان في حياته." data-link="https://ar.wikipedia.org/wiki/%D8%AC%D8%A8%D9%84">الصعوبات والعقبات</span> والتحديات.</p>
+            </div>
+            <div class="tile">
+                <h3>الأم الثالثة: الماء</h3>
+                <p>تمثل <span class="keyword" data-title="المشاعر والعواطف" data-content="الأم الثالثة تمثل الجانب العاطفي والمشاعر والأحاسيس." data-link="https://ar.wikipedia.org/wiki/%D9%85%D8%A7%D8%A1">المشاعر والعواطف</span> والروحانيات.</p>
+            </div>
+            <div class="tile">
+                <h3>الأم الرابعة: الهواء</h3>
+                <p>تمثل <span class="keyword" data-title="الفكر والذهن" data-content="الأم الرابعة تمثل الجانب الفكري والذهني والتخطيط والأفكار." data-link="https://ar.wikipedia.org/wiki/%D9%87%D9%88%D8%A7%D8%A1">الفكر والذهن</span> والتخطيط والأفكار.</p>
+            </div>
+        </div>
+        
+        <h3>البنات الاثنتا عشرة</h3>
+        <p>البنات هي الأشكال المستخرجة من الأمهات، وعددها اثنا عشر شكلاً، كل شكل يتعلق ببيت من البيوت الاثني عشر.</p>
+        
+        <h3>الحفيدات الأربع والعشرون</h3>
+        <p>الحفيدات هي أشكال مستخرجة من البنات، وعددها أربعة وعشرون شكلاً، تعطي تفاصيل أدق وأعمق في التفسير.</p>
+        
+        <h2>التوابع والوجوه</h2>
+        <p>التوابع هي أشكال فرعية تساعد في <span class="keyword" data-title="تفسير الأشكال" data-content="التوابع تساعد في توضيح وتفسير الأشكال الأساسية وإعطاء تفاصيل إضافية." data-link="https://ar.wikipedia.org/wiki/%D8%AA%D9%81%D8%B3%D9%8A%D8%B1">تinterpretation الأشكال</span> الأساسية، بينما الوجوه تمثل <span class="keyword" data-title="الزوايا المختلفة" data-content="الوجوه تمثل النظرة من زوايا مختلفة للشكل الواحد، مما يعطي تفسيراً شاملاً." data-link="https://ar.wikipedia.org/wiki/%D8%B2%D8%A7%D9%88%D9%8A%D8%A9">الزوايا المختلفة</span> التي يمكن النظر منها إلى الشكل الواحد.</p>
+        
+        <h2>طوالع علم الرمل</h2>
+        <p>الطوالع في علم الرمل هي <span class="keyword" data-title="النتائج المستخلصة" data-content="الطالع هو النتيجة النهائية المستخلصة من قراءة الأشكال والبيوت." data-link="https://ar.wikipedia.org/wiki/%D8%B7%D8%A7%D9%84%D8%B9">النتائج المستخلصة</span> من قراءة الأشكال والبيوت، وتختلف حسب <span class="keyword" data-title="ترتيب الأشكال" data-content="كل ترتيب للأشكال يعطي طالعاً مختلفاً ودلالات متنوعة." data-link="https://ar.wikipedia.org/wiki/%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8">ترتيب الأشكال</span> و<span class="keyword" data-title="توزيع النقاط" data-content="طريقة توزيع النقاط في الأشكال تؤثر بشكل كبير على التفسير والطالع." data-link="https://ar.wikipedia.org/wiki/%D8%AA%D9%88%D8%B2%D9%8A%D8%B9">توزيع النقاط</span> فيها.</p>
+        
+        <h2>كشف الحقائق في علم الرمل</h2>
+        <p>يعتمد علم الرمل على <span class="keyword" data-title="تحليل الأشكال" data-content="يتم تحليل الأشكال والبيوت وعلاقاتها ببعضها للوصول إلى الحقائق المخفية." data-link="https://ar.wikipedia.org/wiki/%D8%AA%D8%AD%D9%84%D9%8A%D9%84">تحليل الأشكال</span> و<span class="keyword" data-title="ربط الدلالات" data-content="ربط الدلالات المختلفة للأشكال والبيوت يساعد في كشف الحقائق والنتائج." data-link="https://ar.wikipedia.org/wiki/%D8%B1%D8%A8%D8%B7">ربط الدلالات</span> للكشف عن الحقائق المتعلقة <span class="keyword" data-title="بالشخص" data-content="يمكن لعلم الرمل الكشف عن شخصية الإنسان وأخلاقه ومستقبله." data-link="https://ar.wikipedia.org/wiki/%D8%B4%D8%AE%D8%B5">بالشخص</span> و<span class="keyword" data-title="المستقبل" data-content="يستخدم علم الرمل للتنبؤ بالأحداث المستقبلية واستشراف الغيب." data-link="https://ar.wikipedia.org/wiki/%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84">المستقبل</span> و<span class="keyword" data-title="العلاقات" data-content="يساعد علم الرمل في فهم العلاقات بين الأشخاص وتوقع تطورها." data-link="https://ar.wikipedia.org/wiki/%D8%B9%D9%84%D8%A7%D9%82%D8%A9">العلاقات</span> وغيرها من الأمور الغيبية.</p>
+        
+        <h2>ألوان علم الرمل</h2>
+        <p>يرمز كل لون في علم الرمل إلى <span class="keyword" data-title="دلالة معينة" data-content="الألوان في علم الرمل تحمل دلالات نفسية وروحانية مختلفة." data-link="https://ar.wikipedia.org/wiki/%D9%84%D9%88%D9%86">دلالة معينة</span>، ومن الألوان الرئيسية:</p>
+        
+        <div class="tiles-container">
+            <div class="tile" style="background-color: #ffebee;">
+                <h3>الأحمر</h3>
+                <p>يدل على <span class="keyword" data-title="الطاقة والقوة" data-content="اللون الأحمر يرمز إلى الطاقة والقوة والعاطفة الجياشة." data-link="https://ar.wikipedia.org/wiki/%D8%A3%D8%AD%D9%85%D8%B1">الطاقة والقوة</span> والعاطفة والشجاعة.</p>
+            </div>
+            <div class="tile" style="background-color: #e8f5e9;">
+                <h3>الأخضر</h3>
+                <p>يدل على <span class="keyword" data-title="الشفاء والنماء" data-content="اللون الأخضر يرمز إلى الشفاء والنماء والخصوبة والانسجام." data-link="https://ar.wikipedia.org/wiki/%D8%A3%D8%AE%D8%B6%D8%B1">الشفاء والنماء</span> والخصوبة والانسجام.</p>
+            </div>
+            <div class="tile" style="background-color: #e3f2fd;">
+                <h3>الأزرق</h3>
+                <p>يدل على <span class="keyword" data-title="الهدوء والحكمة" data-content="اللون الأزرق يرمز إلى الهدوء والحكمة والصدق والثقة." data-link="https://ar.wikipedia.org/wiki/%D8%A3%D8%B2%D8%B1%D9%82">الهدوء والحكمة</span> والصدق والثقة.</p>
+            </div>
+            <div class="tile" style="background-color: #fffde7;">
+                <h3>الأصفر</h3>
+                <p>يدل على <span class="keyword" data-title="الفرح والذكاء" data-content="اللون الأصفر يرمز إلى الفرح والذكاء والتفاؤل والإبداع." data-link="https://ar.wikipedia.org/wiki/%D8%A3%D8%B5%D9%81%D8%B1">الفرح والذكاء</span> والتفاؤل والإبداع.</p>
+            </div>
+        </div>
+        
+        <h2>أشكال الناس في علم الرمل</h2>
+        <p>يشير علم الرمل إلى <span class="keyword" data-title="أنماط الشخصية" data-content="يمكن من خلال علم الرمل تحديد أنماط الشخصية المختلفة والصفات المميزة لكل شخص." data-link="https://ar.wikipedia.org/wiki/%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9">أنماط الشخصية</span> المختلفة، حيث يتم <span class="keyword" data-title="تحليل الطباع" data-content="يتم تحليل طباع الإنسان وسلوكه بناء على الأشكال المستخرجة." data-link="https://ar.wikipedia.org/wiki/%D8%B7%D8%A8%D8%B9">تحليل الطباع</span> و<span class="keyword" data-title="السلوكيات" data-content="السلوكيات المختلفة للإنسان يمكن تفسيرها من خلال دلالات الأشكال في علم الرمل." data-link="https://ar.wikipedia.org/wiki/%D8%B3%D9%84%D9%88%D9%83">السلوكيات</span> بناء على الأشكال المستخرجة.</p>
+        
+        <h2>الخاتمة</h2>
+        <p>علم الرمل هو <span class="keyword" data-title="علم واسع" data-content="علم الرمل علم واسع ومتشعب، يحتاج إلى سنوات طويلة للإحاطة بجميع جوانبه." data-link="https://ar.wikipedia.org/wiki/%D8%B9%D9%84%D9%85">علم واسع</span> ومتشعب، يحتوي على <span class="keyword" data-title="أسرار كثيرة" data-content="يحوي علم الرمل العديد من الأسرار والتفاصيل الدقيقة التي تتطلب خبرة عميقة." data-link="https://ar.wikipedia.org/wiki/%D8%B3%D8%B1">أسرار كثيرة</span> وتفاصيل دقيقة. ما ذكر هنا هو مجرد <span class="keyword" data-title="لمحة موجزة" data-content="هذه الصفحة تحتوي على لمحة موجزة عن علم الرمل، وليس كل ما فيه." data-link="https://ar.wikipedia.org/wiki/%D9%85%D9%84%D8%AE%D8%B5">لمحة موجزة</span> عن هذا العلم الواسع، وليس من السهل <span class="keyword" data-title="إتقانه" data-content="إتقان علم الرمل يحتاج إلى ممارسة طويلة ودراسة متعمقة." data-link="https://ar.wikipedia.org/wiki/%D8%A5%D8%AA%D9%82%D8%A7%D9%86">إتقانه</span> بين عشية وضحاها بل يحتاج إلى <span class="keyword" data-title="ممارسة طويلة" data-content="الممارسة الطويلة والدراسة المستفيضة ضروريان لإتقان علم الرمل." data-link="https://ar.wikipedia.org/wiki/%D9%85%D9%85%D8%A7%D8%B1%D8%B3%D8%A9">ممارسة طويلة</span> ودراسة مستفيضة.</p>
+        
+        <div class="copyright">
+            © 2023 موسوعة علم الرمل الشاملة. جميع الحقوق محفوظة.
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3>مصادر إضافية للدراسة</h3>
+            <p>للمزيد من المعلومات حول علم الرمل، يمكنك الاطلاع على المصادر التالية:</p>
+            <p>
+                <a href="https://ar.wikipedia.org/wiki/%D8%B9%D9%84%D9%85_%D8%A7%D9%84%D8%B1%D9%85%D9%84" target="_blank" style="color: #ffcc80;">مقالة ويكيبيديا عن علم الرمل</a> |
+                <a href="https://www.marefa.org/%D8%B9%D9%84%D9%85_%D8%A7%D9%84%D8%B1%D9%85%D9%84" target="_blank" style="color: #ffcc80;">مدونة معرفة عن علم الرمل</a> |
+                <a href="https://archive.org/details/ilm-al-raml" target="_blank" style="color: #ffcc80;">كتب تاريخية عن علم الرمل</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // دالة لعرض المعلومات عند النقر على الكلمات
+        document.querySelectorAll('.keyword').forEach(keyword => {
+            keyword.addEventListener('click', function() {
+                // إزالة النشاط من جميع الكلمات
+                document.querySelectorAll('.keyword').forEach(k => k.classList.remove('active'));
+                
+                // إضافة النشاط للكلمة المختارة
+                this.classList.add('active');
+                
+                // عرض المعلومات
+                document.getElementById('infoTitle').textContent = this.getAttribute('data-title');
+                document.getElementById('infoContent').textContent = this.getAttribute('data-content');
+                
+                // تعيين الرابط الخارجي
+                const externalLink = document.getElementById('externalLink');
+                externalLink.href = this.getAttribute('data-link');
+                
+                // عرض صندوق المعلومات
+                document.getElementById('infoBox').style.display = 'block';
+            });
+        });
+        
+        // دالة لإغلاق صندوق المعلومات
+        function closeInfoBox() {
+            document.getElementById('infoBox').style.display = 'none';
+            document.querySelectorAll('.keyword').forEach(k => k.classList.remove('active'));
+        }
+        
+        // إغلاق صندوق المعلومات عند النقر خارجها
+        window.addEventListener('click', function(event) {
+            const infoBox = document.getElementById('infoBox');
+            if (event.target === infoBox) {
+                closeInfoBox();
+            }
+        });
+        
+        // زر العودة إلى الأعلى
+        const backToTopButton = document.querySelector('.back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.style.display = 'flex';
+            } else {
+                backToTopButton.style.display = 'none';
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
